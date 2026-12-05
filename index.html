@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tetrapod Extinction Risk</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/vega@6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
+</head>
+<body>
+  <header>
+    <h1>Who Is Disappearing, and Why?</h1>
+    <p class="lead">Extinction risk across the world's amphibians, birds, mammals, and reptiles</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Introduction</h2>
+      <p>
+        Roughly one in five assessed land vertebrates is threatened with extinction, but that risk is not spread evenly.
+        This project asks which tetrapods are most at risk, what makes a species vulnerable, which human activities drive
+        the decline, and where threatened species are concentrated.
+      </p>
+      <p>Our tasks are to:</p>
+      <ol>
+        <li>Compare extinction risk across the four tetrapod groups.</li>
+        <li>Identify the species traits linked to being threatened.</li>
+        <li>Compare which human threats affect threatened species most, and whether this differs by group.</li>
+        <li>Locate geographic hotspots of threatened species.</li>
+        <li>Test whether extinction risk rises with the human footprint on a species' range.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Data</h2>
+      <p>
+        We use TetrapodTraits v3.0.1, a global database of 33,281 tetrapod species and 140 attributes. After removing
+        marine-only species and unassessed records, our cleaned table has 32,639 species and 31 columns. Attributes include
+        each species' group (amphibian, bird, mammal, or reptile), IUCN Red List status, population trend, body mass,
+        geographic range size and center (latitude and longitude), human density and land cover within the range, and
+        twelve yes/no flags for the IUCN threat categories. For the trait and threat charts we use a stratified sample of
+        10,000 species that keeps each group's share and threatened rate. Missing information includes threat data for many
+        species (especially birds), and range centers stand in for full range maps.
+      </p>
+    </section>
+
+    <section>
+      <h2>1. Who Is Most at Risk?</h2>
+      <div id="vis1" class="chart"></div>
+      <p>
+        <strong>Takeaway:</strong> Amphibians are the most threatened group: 34% of assessed species are Vulnerable,
+        Endangered, or Critically Endangered, compared with 22% of mammals, 18% of reptiles, and 12% of birds.
+        Hover over a segment to see the exact count and percentage.
+      </p>
+    </section>
+
+    <section>
+      <h2>2. What Makes a Species Vulnerable?</h2>
+      <p class="how">Drag a box on the scatter plot to select species; the bar chart updates to show the threats affecting the threatened species you selected.</p>
+      <div id="vis2" class="chart"></div>
+      <p>
+        <strong>Takeaway:</strong> Range size matters far more than body size. The median threatened species has a range of
+        about 2,300 km², roughly 100 times smaller than a non-threatened species, while body mass overlaps heavily.
+        Selecting small-ranged species shows that agriculture and biological resource use remain their leading threats.
+      </p>
+    </section>
+
+    <section>
+      <h2>3. What Is Driving the Decline?</h2>
+      <div id="vis3" class="chart"></div>
+      <p>
+        <strong>Takeaway:</strong> Agriculture and biological resource use (hunting, fishing, and logging) affect most
+        threatened species in every group. The groups differ elsewhere: amphibians are hit much harder by pollution and by
+        invasive species and disease, which helps explain their high risk in Visualization 1, while climate change stands
+        out for birds.
+      </p>
+    </section>
+
+    <section>
+      <h2>4. Where Is It Happening?</h2>
+      <p class="how">Drag a box on the map to select a region; the heatmap updates to show the threats affecting threatened species there.</p>
+      <div id="vis4" class="chart"></div>
+      <p>
+        <strong>Takeaway:</strong> Threatened species cluster in the tropics, especially Central America and the Andes,
+        Madagascar, and Southeast Asia. Each region has its own threat profile: in Madagascar, for example, invasive species
+        and development affect far more threatened amphibians than the global average.
+      </p>
+    </section>
+
+    <section>
+      <h2>5. Does a Larger Human Footprint Mean Higher Risk?</h2>
+      <p class="how">Use the dropdown to change the footprint measure, the radio buttons to focus on one group, and click a column to see the threats at that level.</p>
+      <div id="vis5" class="chart"></div>
+      <p>
+        <strong>Takeaway:</strong> Extinction risk rises with the human footprint. Among species whose ranges have lost the
+        most natural land, 32% are threatened, twice the 16% among species with the most natural land remaining.
+        Amphibians are the most threatened group at almost every level, and agriculture remains the top threat.
+      </p>
+    </section>
+  <script src="script.js"></script>
+</body>
+</html>

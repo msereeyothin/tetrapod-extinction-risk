@@ -1,0 +1,57 @@
+body {
+  margin: 0;
+  font-family: Helvetica, Arial, sans-serif;
+  color: #222222;
+  line-height: 1.6;
+}
+
+header {
+  background: #92203c;
+  color: white;
+  padding: 40px 24px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+}
+
+.lead {
+  margin: 8px 0 0;
+  font-size: 1.1em;
+}
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+section {
+  padding: 24px 0;
+  border-bottom: 1px solid #eeeeee;
+}
+
+h2 {
+  color: #92203c;
+}
+
+.chart {
+  overflow-x: auto;
+  margin: 16px 0;
+}
+
+.how {
+  color: #555555;
+  font-style: italic;
+}
+
+a {
+  color: #d54c47;
+}
+
+footer {
+  text-align: center;
+  color: #555555;
+  padding: 24px;
+}
