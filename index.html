@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tetrapod Extinction Risk</title>
+  <title>Who Is Disappearing, and Why? | Tetrapod Extinction Risk</title>
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/vega@6"></script>
   <script src="https://cdn.jsdelivr.net/npm/vega-lite@6"></script>
@@ -13,25 +13,26 @@
   <header>
     <h1>Who Is Disappearing, and Why?</h1>
     <p class="lead">Extinction risk across the world's amphibians, birds, mammals, and reptiles</p>
+    <p class="authors">Group 14: Motto Sereeyothin, Chayapa Nakasiri, and Sean O'Donnell</p>
   </header>
 
   <main>
     <section>
       <h2>Introduction</h2>
       <p>
-        Approximately one in five assessed tetrapod species (20.3%) in our dataset
-        is threatened with extinction, but this risk is unevenly distributed. This
-        project investigates which tetrapods are most at risk, which ecological
-        characteristics are associated with species vulnerability, which documented
-        threats are most prevalent, and where threatened species are 
-        geographically concentrated.
+        About one in five tetrapod species in our data (20.3%) is threatened with extinction, but that risk is not shared
+        evenly. Knowing which species are most at risk, and which threats they face, can help direct limited conservation
+        resources. Earlier research points to both human pressures and species' traits. Munstermann et al. (2022) found that
+        agriculture was the most common threat to threatened land vertebrates, followed by logging. Ripple et al. (2017) found
+        that risk is elevated among the lightest and heaviest vertebrates and is higher for species with small ranges. We
+        explore these patterns across all four tetrapod groups.
       </p>
       <p>Our tasks are to:</p>
       <ol>
         <li>Compare extinction risk across the four tetrapod groups.</li>
-        <li>Explore associations and between ecological traits and extinction risk.</li>
+        <li>Explore associations between ecological traits and extinction risk.</li>
         <li>Compare documented threat prevalence across tetrapod groups.</li>
-        <li>Identify geographic concentrations of threatened species' range centroids.</li>
+        <li>Identify where the range centers of threatened species are concentrated.</li>
         <li>Examine the association between human footprint and extinction risk.</li>
       </ol>
     </section>
@@ -39,111 +40,112 @@
     <section>
       <h2>Data</h2>
       <p>
-        We use <a href="https://doi.org/10.5281/zenodo.22536349">TetrapodTraits v3.0.1</a>, a global database of 33,281 tetrapod species and 140 attributes. After removing
-        marine-only species and unassessed records, our cleaned table has 32,639 species and 31 columns. Attributes include
-        each species' group (amphibian, bird, mammal, or reptile), IUCN Red List status, population trend, body mass,
-        geographic range size and center (latitude and longitude), human density and land cover within the range, and
-        twelve yes/no flags for the IUCN threat categories. Species classified as Vulnerable (VU), Endangered (EN), or
-        Critically Endangered (CR) are considered threatened in our analysis.
-
-        We also used a proportional stratified sample of 10,000 species that preserves group proportions and
-        threatened rates among species classified as Least Concern, Near Threatened, Vulnerable, Endangered,
-        or Critically Endangered. Missing threat information is retained rather than treated as an absence of
-        threats and is particularly common among birds (68.3% in the cleaned master dataset). Range centroids represent the geographic 
-        centers of species' ranges rather than their complete geographic distributions.
+        We use <a href="https://doi.org/10.5281/zenodo.22536349">TetrapodTraits v3.0.1</a>, a global database of 33,281
+        species and 140 attributes. We removed 508 species without an IUCN Red List category and 134 marine-only species,
+        updated outdated category names, and kept the columns we needed. The resulting <strong>master dataset</strong> has
+        32,639 species and 31 attributes, including tetrapod group, IUCN status, body mass, geographic range size and center,
+        human population density and land cover within the range, and yes/no flags for 12 IUCN threat categories.
+      </p>
+      <p>
+        We define <strong>threatened</strong> species as those classified as Vulnerable (VU), Endangered (EN), or Critically
+        Endangered (CR) (IUCN, 2012). Threat data are missing for 48.7% of all species and 68.3% of birds. We treat these
+        values as unknown, not as an absence of threats. Coverage is much better among threatened species (96% to 99% in every
+        group), so our threat percentages include only threatened species with threat data.
+      </p>
+      <p>Each visualization uses the following data:</p>
+      <ul>
+        <li><strong>Visualization 1:</strong> 32,637 species from the master dataset, excluding two reptiles in an outdated
+          category (Conservation Dependent).</li>
+        <li><strong>Visualization 2:</strong> a <strong>stratified sample</strong> of 10,000 species, which keeps the
+          scatterplot readable. It preserves each group's share of species and its threatened rate. One species without a body
+          mass is not shown.</li>
+        <li><strong>Visualizations 3 and 4:</strong> all 6,489 threatened species with threat data in the master dataset.</li>
+        <li><strong>Visualization 5:</strong> the 29,534 species in the master dataset classified from Least Concern to
+          Critically Endangered (29,199 for the three land cover measures).</li>
+      </ul>
+      <p>
+        Throughout the page, red represents threatened species or the threats they face. Separate colors identify animal
+        groups in Visualization 5. A species can face several threats, so threat percentages do not add up to 100%.
+        These percentages show how many species a threat affects, not how severe it is.
       </p>
     </section>
 
     <section>
       <h2>1. Who Is Most at Risk?</h2>
       <p class="how">
-        Hover over a bar segment to view its conservation status,
-        species count, and percentage within the group. 
+        Hover over a bar segment to see its conservation status, species count, and percentage within the group.
       </p>
       <div id="vis1" class="chart"></div>
-
       <p>
-        <strong>Takeaway:</strong> Amphibians have the highest proportion
-        of threatened species (34.4%), followed by mammals (21.9%), 
-        reptiles (17.7%), and birds (11.8%). The threatened proportion among
-        amphibians is nearly three times that of birds, highlighting
-        the uneven distribution of extinction risk across tetrapod groups.
+        <strong>Takeaway:</strong> Amphibians have the highest share of threatened species (34.4%), nearly three times that of
+        birds (11.8%). Mammals (21.9%) and reptiles (17.8%) fall in between. Amphibians also have the largest share of
+        Critically Endangered species, at 9.5% compared with 1.9% of birds. Uncertainty differs as well: more than 10% of
+        amphibians, mammals, and reptiles are Data Deficient, compared with 0.4% of birds, so the true risk in those three
+        groups is less certain.
       </p>
-
       <p>
         <small>
-          Percentages are calculated across assessed species within each
-          tetrapod group, excluding two reptiles classified under the
-          legacy Conservation Dependent category due to its negligible
-          representation. 
+          Percentages are out of all species in each group, including Data Deficient and extinct species. Leaving those out, as
+          Visualization 5 does, raises the threatened share to 38.8% for amphibians, 25.8% for mammals, 20.7% for reptiles, and
+          11.9% for birds. The order of the groups stays the same.
         </small>
       </p>
     </section>
 
     <section>
-      <h2>2. What Traits are Associated with Extinction Risk?</h2>
+      <h2>2. What Traits Are Associated with Extinction Risk?</h2>
       <p class="how">
-        Use the radio buttons to display all species or only threatened
-        species. Click and drag across the scatterplot to select species
-        and explore their documented threats in the linked bar chart.
-        Hover over points or bars for additional details and double-click
-        the scatterplot to clear the selection.
+        Drag a box over the scatterplot to select species, such as those at the top with the largest body mass. The bars update
+        to show the threats affecting the threatened species you selected. Use the radio buttons to show only threatened
+        species, hover for details, and double-click the scatterplot to clear the selection.
       </p>
       <div id="vis2" class="chart"></div>
       <p>
-        <strong>Takeaway:</strong> Threatened species tend to have smaller
-        geographic ranges, with a median range of approximately 2,319 km²
-        compared with 236,301 km² for non-threatened species, a difference
-        of roughly 102-fold. In contrast, body mass distributions overlap
-        considerably. However, documented threat prevalence differs
-        between body mass groups. Among threatened species with available
-        threat information, agriculture and aquaculture affect 75.9% of 
-        small species (10 g or less) and 77.2% of large species (1 kg
-        or more). Biological resource use affects 54.3% of small species
-        compared with 93.3% of large species, surpassing agriculture
-        among large species. These findings highlight how ecological
-        characteristics are associated with both extinction risk and
-        differences in documented threats.    
+        <strong>Takeaway:</strong> Threatened species tend to have much smaller ranges. Their median range is about 2,319 km²,
+        compared with 236,301 km² for non-threatened species, a 102-fold difference. The gap appears within every group, from
+        about 22-fold in birds to 79-fold in amphibians. Body mass overlaps much more, but it is linked to which threats are
+        documented. Agriculture affects similar shares of small species (10 g or less, 75.9%) and large species (1 kg or more,
+        77.2%). Biological resource use, such as hunting and logging, rises from 54.3% of small species to 93.3% of large ones,
+        overtaking agriculture. This is not only because the groups differ in size: among reptiles alone, it rises from 38.6%
+        to 91.4%.
       </p>
-
       <p>
         <small>
-          Threat percentages are calculated among selected threatened
-          species with available threat information. Species may experience multiple threats,
-          so percentages do not necessarily sum to 100%. 
-          The body mass comparison includes 902 small species and 298
-          large species.
+          Bar percentages are out of the selected threatened species with threat data. The size comparison includes 902 small and
+          298 large threatened species. Some body masses are estimates, including about 75% of those for amphibians.
         </small>
       </p>
     </section>
 
     <section>
-      <h2>3. What Is Driving the Decline?</h2>
+      <h2>3. Which Threats Are Most Common?</h2>
+      <p class="how">
+        Read down a column to see the most common threats for one group, or across a row to compare groups. Darker red means a
+        larger percentage of species is affected.
+      </p>
       <div id="vis3" class="chart"></div>
       <p>
         <strong>Takeaway:</strong> Agriculture is the most consistent threat, affecting 64% to 78% of threatened species in
-        every group. Biological resource use (hunting, fishing, and logging) is close behind for birds (78%), mammals (77%),
-        and amphibians (62%), but affects fewer than half of threatened reptiles (49%). Beyond these two, the groups differ.
-        Pollution stands out for amphibians, affecting 29% compared with 8% of mammals and reptiles, while climate change
-        stands out for birds (40%, compared with 12% to 27% in the other groups). Invasive species and disease affect
-        amphibians (46%) and birds (43%) far more than mammals (22%) or reptiles (28%). This suggests that reducing habitat
-        loss from agriculture would help every group, while other conservation efforts need to be tailored to each one.
+        every group. Biological resource use is just as common among birds (78%) and mammals (77%), but affects fewer than half
+        of threatened reptiles (49%). Beyond these two, the groups differ. Pollution stands out for amphibians, affecting 29%
+        compared with 8% of mammals and reptiles, while climate change stands out for birds (40%, compared with 12% to 27% in
+        the other groups). Invasive species and disease are more common among amphibians (46%) and birds (43%) than reptiles
+        (28%) or mammals (22%).
       </p>
-
       <p>
         <small>
-          Percentages include only threatened species with available threat information. Although 68.3% of all birds are
-          missing this information, 99% of threatened birds have it, so the bird column is well supported.
+          Percentages are out of the threatened species with threat data in each group (n). Although 68.3% of all birds are
+          missing threat data, 99% of threatened birds have it.
         </small>
       </p>
     </section>
 
     <section>
-      <h2>4. Where Is It Happening?</h2>
+      <h2>4. Where Are Threatened Species Concentrated?</h2>
       <p class="how">
         Drag a box over a region, such as Madagascar, to see which threats affect the species there. The bars show the
-        selected region and the black lines show the global average from Visualization 3. Use the dropdown to focus on one
-        animal group, and double-click the map to clear the selection.
+        selected region and the black lines show the global average from the same data. Use the dropdown to focus on one
+        animal group, hover for details, and double-click the map to clear the selection.
       </p>
       <div id="vis4" class="chart"></div>
       <p>
@@ -151,58 +153,93 @@
         Southeast Asia, and each region has its own threat profile. Invasive species and disease affect 79% of threatened
         amphibians in Madagascar and 87% in Central America, compared with 46% of threatened amphibians globally. In
         Southeast Asia, biological resource use affects 82% of threatened species, above the 64% global average. Australia
-        breaks the global pattern: invasive species and disease (76%) overtake agriculture (52%) as the leading threat.
-        Agriculture matters almost everywhere, but the threats that accompany it depend on the region.
+        differs from the global pattern: invasive species and disease (76%) are more common than agriculture (52%).
       </p>
-
       <p>
         <small>
-          Dots mark the center of each species' range, not its full extent, and regional percentages use approximate
-          boundaries. About 79% of these threatened species are centered in the tropics, but so are 74% of all species in our
-          data, so the clustering largely reflects where species live. Percentages based on small selections should be
-          read with caution.
+          Percentages are out of the selected threatened species with threat data. Dots mark the center of each species' range,
+          not its full extent, and the regional figures above use approximate boundaries. About 79% of these species are centered
+          in the tropics, but so are 74% of all species in the master dataset, so the clustering largely reflects where species
+          live. Small selections should be read with caution.
         </small>
       </p>
     </section>
 
     <section>
       <h2>5. Does a Larger Human Footprint Mean Higher Risk?</h2>
-      <p class="how">Use the dropdown to change the footprint measure, the radio buttons to focus on one group, and click a column to see the threats at that level.</p>
+      <p class="how">
+        Use the dropdown to change the footprint measure and the radio buttons to focus on one group. Click a column to see the
+        threats at that level. One level is always selected, and the black ticks show the average across all five levels.
+      </p>
       <div id="vis5" class="chart"></div>
       <p>
-        <strong>Takeaway:</strong> Extinction risk rises with the human footprint. Among species whose ranges have lost the
-        most natural land, 32% are threatened, twice the 16% among species with the most natural land remaining.
-        Amphibians are the most threatened group at almost every level, and agriculture remains the top threat.
+        <strong>Takeaway:</strong> On all four measures, the largest share of threatened species is at the highest footprint
+        level, but the paths differ. With natural land cover, risk rises steadily from 16.0% where the most natural land remains
+        to 31.8% where the least does. Population density is flat at 18% to 19% across the first three levels, then climbs to
+        32.1%. Urban land is U-shaped: risk falls from 21.8% at level 1 to 16.5% at level 2, then rises to 30.6%. Cropland is
+        uneven, with a first peak at level 2 (24.5%) and a higher one at level 5 (27.1%).
+      </p>
+      <p>
+        These measures are connected but not interchangeable. Ranges with more cropland, urban land, or people tend to have less
+        natural land (rank correlations between measures are 0.58 to 0.79 in strength), yet only 4.3% of species are at the
+        highest level on all four. One possible reason for the urban curve is range size: species at urban level 1 have a median
+        range of about 65,000 km², compared with 310,000 km² at level 2, and small ranges are associated with higher risk.
+      </p>
+      <p>
+        <small>
+          Line percentages are out of species classified from Least Concern to Critically Endangered, and bar percentages are out
+          of threatened species with threat data. Levels hold equal numbers of species. The measures describe current
+          conditions within each range, not how much natural land has been lost over time.
+        </small>
       </p>
     </section>
+
     <section>
       <h2>Conclusion</h2>
       <p>
-        Extinction risk is uneven across tetrapods. Amphibians are the most threatened group, and threatened species tend to
-        have much smaller geographic ranges than non-threatened ones. Agriculture and biological resource use are the leading
-        threats overall, but the other major threats vary by group and region. Risk is also highest where the human footprint
-        is largest on all four measures we compared, although it does not always rise steadily.
+        Together, the five visualizations show that extinction risk is uneven and that its patterns overlap. Amphibians have the
+        highest share of threatened species (34.4%), and threatened species in every group tend to have much smaller ranges.
+        Agriculture is the most widespread documented threat, while biological resource use is especially common among large
+        species. Other threats depend on the group and the region, such as invasive species and disease among amphibians in
+        Madagascar and Central America. Finally, risk is highest where the human footprint is largest, although only natural land
+        cover shows a steady rise.
       </p>
-      <p>These findings suggest two conservation priorities:</p>
+      <p>These patterns suggest three conservation priorities:</p>
       <ul>
-        <li>Protect habitat from agricultural expansion, especially for amphibians and species with small ranges.</li>
-        <li>Match other efforts to the region, such as controlling invasive species and disease in Australia and
-          Central America, and hunting and logging in Southeast Asia.</li>
+        <li><strong>Start with the most exposed species:</strong> amphibians and species with small ranges.</li>
+        <li><strong>Address agriculture broadly,</strong> since it affects most threatened species in every group.</li>
+        <li><strong>Tailor other efforts</strong> to the species and region, such as invasive species and disease control in
+          Australia and Central America, or managing hunting and logging in Southeast Asia and for large species.</li>
       </ul>
+
+      <h3>Limitations</h3>
+      <ul>
+        <li><strong>Associations, not causes:</strong> we did not test whether any trait or threat causes higher risk.</li>
+        <li><strong>Range size is part of the definition:</strong> the IUCN uses it as one criterion for threatened status, so
+          some of its link with risk is built in.</li>
+        <li><strong>Missing threat data:</strong> 68.3% of birds in the master dataset have none. Coverage is 96% to 99% for
+          threatened species but only 22% to 73% for non-threatened ones, so we cannot fairly compare threats between the
+          two.</li>
+        <li><strong>Estimated values:</strong> about 20% of body masses, and 75% of those for amphibians, were estimated by the
+          dataset's authors.</li>
+        <li><strong>Simplified locations:</strong> a single range center cannot show a species' full range.</li>
+      </ul>
+
+      <h3>Future Work</h3>
       <p>
-        <strong>Limitations:</strong> Our results show associations, not causes. The IUCN also uses range size as one of its
-        criteria for threatened status, so part of the link between small ranges and risk is built into the classification.
-        In addition, some species lack threat data, and range centers simplify where species live.
-      </p>
-      <p>
-        <strong>Future work:</strong> Next steps include modeling range size, body mass, and human footprint together to
-        compare their importance, tracking how risk changes over time, and mapping full species ranges.
+        Next steps include modeling range size, body mass, and human footprint together to separate their associations with risk,
+        using full range maps to find where threatened species overlap, and adding historical Red List and land cover data to
+        study change over time.
       </p>
     </section>
 
     <section>
       <h2>References</h2>
       <ul>
+        <li>
+          IUCN. (2012). <em>IUCN Red List categories and criteria: Version 3.1</em> (2nd ed.).
+          <a href="https://portals.iucn.org/library/node/10315">https://portals.iucn.org/library/node/10315</a>
+        </li>
         <li>
           Moura, M. R., et al. (2026). <em>TetrapodTraits Database</em> (Version 3.0.1) [Data set]. Zenodo.
           <a href="https://doi.org/10.5281/zenodo.22536349">https://doi.org/10.5281/zenodo.22536349</a>
