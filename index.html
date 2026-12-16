@@ -39,7 +39,7 @@
     <section>
       <h2>Data</h2>
       <p>
-        We use TetrapodTraits v3.0.1, a global database of 33,281 tetrapod species and 140 attributes. After removing
+        We use <a href="https://doi.org/10.5281/zenodo.22536349">TetrapodTraits v3.0.1</a>, a global database of 33,281 tetrapod species and 140 attributes. After removing
         marine-only species and unassessed records, our cleaned table has 32,639 species and 31 columns. Attributes include
         each species' group (amphibian, bird, mammal, or reptile), IUCN Red List status, population trend, body mass,
         geographic range size and center (latitude and longitude), human density and land cover within the range, and
@@ -178,10 +178,51 @@
     <section>
       <h2>Conclusion</h2>
       <p>
-        Amphibians are the most threatened tetrapod group, and small range size is the strongest predictor of extinction
-        risk. Agriculture and biological resource use are the leading threats, and threatened species cluster in the tropics.
-        Extinction risk rises with the human footprint on a species' range.
+        Extinction risk is uneven across tetrapods. Amphibians are the most threatened group, and threatened species tend to
+        have much smaller geographic ranges than non-threatened ones. Agriculture and biological resource use are the leading
+        threats overall, but the other major threats vary by group and region. Risk is also highest where the human footprint
+        is largest on all four measures we compared, although it does not always rise steadily.
       </p>
+      <p>These findings suggest two conservation priorities:</p>
+      <ul>
+        <li>Protect habitat from agricultural expansion, especially for amphibians and species with small ranges.</li>
+        <li>Match other efforts to the region, such as controlling invasive species and disease in Australia and
+          Central America, and hunting and logging in Southeast Asia.</li>
+      </ul>
+      <p>
+        <strong>Limitations:</strong> Our results show associations, not causes. The IUCN also uses range size as one of its
+        criteria for threatened status, so part of the link between small ranges and risk is built into the classification.
+        In addition, some species lack threat data, and range centers simplify where species live.
+      </p>
+      <p>
+        <strong>Future work:</strong> Next steps include modeling range size, body mass, and human footprint together to
+        compare their importance, tracking how risk changes over time, and mapping full species ranges.
+      </p>
+    </section>
+
+    <section>
+      <h2>References</h2>
+      <ul>
+        <li>
+          Moura, M. R., et al. (2026). <em>TetrapodTraits Database</em> (Version 3.0.1) [Data set]. Zenodo.
+          <a href="https://doi.org/10.5281/zenodo.22536349">https://doi.org/10.5281/zenodo.22536349</a>
+        </li>
+        <li>
+          Munstermann, M. J., Heim, N. A., McCauley, D. J., Payne, J. L., Upham, N. S., Wang, S. C., &amp; Knope, M. L.
+          (2022). A global ecological signal of extinction risk in terrestrial vertebrates.
+          <em>Conservation Biology, 36</em>(3), e13852.
+          <a href="https://doi.org/10.1111/cobi.13852">https://doi.org/10.1111/cobi.13852</a>
+        </li>
+        <li>
+          Ripple, W. J., Wolf, C., Newsome, T. M., Hoffmann, M., Wirsing, A. J., &amp; McCauley, D. J. (2017). Extinction risk
+          is most acute for the world's largest and smallest vertebrates.
+          <em>Proceedings of the National Academy of Sciences, 114</em>(40), 10678–10683.
+          <a href="https://doi.org/10.1073/pnas.1702078114">https://doi.org/10.1073/pnas.1702078114</a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
   <script src="script.js"></script>
 </body>
 </html>
